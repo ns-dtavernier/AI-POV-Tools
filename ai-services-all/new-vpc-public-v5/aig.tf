@@ -157,6 +157,13 @@ resource "aws_instance" "aig" {
     bootstrap_secret = aws_secretsmanager_secret.aig_bootstrap.name
   })
 
+  # The Marketplace AMI's block device mapping sets DeleteOnTermination=false,
+  # which would leave the 300 GB root volume behind on terraform destroy.
+  # volume_size is not set, so the AMI's size is kept.
+  root_block_device {
+    delete_on_termination = true
+  }
+
   tags = { Name = local.aig_name }
 
   # The two gates have count 0 unless wait_for_guardrails_to_deploy_aig and
