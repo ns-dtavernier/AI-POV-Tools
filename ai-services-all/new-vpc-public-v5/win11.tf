@@ -122,6 +122,13 @@ resource "aws_instance" "win11" {
     http_tokens = "required"
   }
 
+  # A custom AMI may map its root volume with DeleteOnTermination=false, which
+  # would leave the volume behind on terraform destroy. volume_size is not set,
+  # so the AMI's size is kept.
+  root_block_device {
+    delete_on_termination = true
+  }
+
   tags = { Name = local.win11_name }
 }
 
