@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1200" viewBox="0 0 1560 1200" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+
+  <rect width="1560" height="1200" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="30" y="40" font-size="24" font-weight="700" fill="#111827">Netskope AI Services — ai-services-all/new-vpc-public-v5</text>
+  <text x="30" y="64" font-size="14" fill="#4b5563">AI Gateway + AI Guardrails + DLP On-Demand in a new VPC, one Terraform apply. Default addresses shown; dashed boxes are optional.</text>
+
+  <!-- ===== External column ===== -->
+  <g font-size="13" fill="#111827">
+    <rect x="20" y="110" width="210" height="80" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+    <text x="125" y="136" text-anchor="middle" font-weight="700">Netskope tenant</text>
+    <text x="125" y="156" text-anchor="middle" font-size="12">appliance registration,</text>
+    <text x="125" y="172" text-anchor="middle" font-size="12">licensing, policy</text>
+
+    <rect x="20" y="215" width="210" height="80" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+    <text x="125" y="241" text-anchor="middle" font-weight="700">LLM providers</text>
+    <text x="125" y="261" text-anchor="middle" font-size="12">OpenAI, Anthropic, etc.</text>
+    <text x="125" y="277" text-anchor="middle" font-size="12">(AIG upstream)</text>
+
+    <rect x="20" y="320" width="210" height="80" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+    <text x="125" y="346" text-anchor="middle" font-weight="700">AI clients</text>
+    <text x="125" y="366" text-anchor="middle" font-size="12">apps, SDKs, users in</text>
+    <text x="125" y="382" text-anchor="middle" font-size="12">aig_allowed_cidr_blocks</text>
+
+    <rect x="20" y="700" width="210" height="100" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="125" y="726" text-anchor="middle" font-weight="700">Operator workstation</text>
+    <text x="125" y="746" text-anchor="middle" font-size="12">terraform, aws CLI, openssl</text>
+    <text x="125" y="762" text-anchor="middle" font-size="12">calls AWS APIs; key in env</text>
+    <text x="125" y="778" text-anchor="middle" font-size="12">also calls Netskope REST API</text>
+  </g>
+
+  <!-- Internet bus -->
+  <line x1="246" y1="150" x2="246" y2="360" stroke="#6b7280" stroke-width="2"/>
+  <line x1="230" y1="150" x2="246" y2="150" stroke="#6b7280" stroke-width="2"/>
+  <line x1="230" y1="255" x2="246" y2="255" stroke="#6b7280" stroke-width="2"/>
+  <line x1="230" y1="360" x2="246" y2="360" stroke="#6b7280" stroke-width="2"/>
+  <line x1="246" y1="310" x2="268" y2="310" stroke="#6b7280" stroke-width="2"/>
+  <text x="22" y="100" font-size="12" fill="#6b7280" font-style="italic">internet</text>
+
+  <!-- Operator to AWS -->
+  <line x1="230" y1="750" x2="268" y2="750" stroke="#6d28d9" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+
+  <!-- ===== AWS Cloud ===== -->
+  <rect x="262" y="80" width="1270" height="880" rx="10" fill="#fafafa" stroke="#f59e0b" stroke-width="2"/>
+  <text x="278" y="102" font-size="14" font-weight="700" fill="#b45309">AWS Cloud — aws_region, single AZ (availability_zone)</text>
+
+  <!-- VPC -->
+  <rect x="300" y="120" width="840" height="830" rx="10" fill="#f5faff" stroke="#2563eb" stroke-width="2"/>
+  <text x="352" y="142" font-size="14" font-weight="700" fill="#1d4ed8">VPC  10.0.0.0/16</text>
+
+  <!-- Public subnet -->
+  <rect x="330" y="185" width="780" height="320" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="344" y="206" font-size="13" font-weight="700" fill="#15803d">Public subnet  10.0.1.0/24   (route 0.0.0.0/0 → Internet Gateway)</text>
+
+  <!-- Private subnet -->
+  <rect x="330" y="560" width="780" height="340" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="344" y="581" font-size="13" font-weight="700" fill="#c2410c">Private subnet  10.0.2.0/24   (route 0.0.0.0/0 → NAT Gateway; no public IPs)</text>
+
+  <!-- IGW -->
+  <rect x="268" y="240" width="64" height="140" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="300" y="300" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Internet</text>
+  <text x="300" y="316" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Gateway</text>
+
+  <!-- AIG -->
+  <rect x="390" y="225" width="230" height="160" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2.5"/>
+  <text x="505" y="251" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">AI Gateway (AIG)</text>
+  <text x="505" y="271" text-anchor="middle" font-size="12" fill="#374151">c6a.4xlarge   10.0.1.10</text>
+  <text x="505" y="289" text-anchor="middle" font-size="12" fill="#374151">Elastic IP, HTTPS :443</text>
+  <text x="505" y="307" text-anchor="middle" font-size="12" fill="#374151">config API :8443 (VPC only)</text>
+  <text x="505" y="329" text-anchor="middle" font-size="11" fill="#6b7280">reads bootstrap secret at first boot</text>
+  <text x="505" y="345" text-anchor="middle" font-size="11" fill="#6b7280">cert CN = EIP public DNS name</text>
+  <text x="505" y="361" text-anchor="middle" font-size="11" fill="#6b7280">enrollment token valid 24h</text>
+
+  <!-- Bastion -->
+  <rect x="700" y="225" width="190" height="105" rx="8" fill="#ffffff" stroke="#4b5563" stroke-width="2"/>
+  <text x="795" y="250" text-anchor="middle" font-size="15" font-weight="700" fill="#374151">Bastion</text>
+  <text x="795" y="269" text-anchor="middle" font-size="12" fill="#374151">t3.small   10.0.1.11</text>
+  <text x="795" y="287" text-anchor="middle" font-size="11" fill="#6b7280">signs + installs AIG cert,</text>
+  <text x="795" y="302" text-anchor="middle" font-size="11" fill="#6b7280">sets DLP / Guardrails hosts,</text>
+  <text x="795" y="317" text-anchor="middle" font-size="11" fill="#6b7280">writes aig-ready</text>
+
+  <!-- NAT -->
+  <rect x="930" y="380" width="150" height="85" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="1005" y="407" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">NAT Gateway</text>
+  <text x="1005" y="427" text-anchor="middle" font-size="11" fill="#6b7280">own Elastic IP</text>
+  <text x="1005" y="443" text-anchor="middle" font-size="11" fill="#6b7280">output nat_gateway_ip</text>
+
+  <!-- Win11 (optional) -->
+  <rect x="700" y="380" width="190" height="95" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="795" y="405" text-anchor="middle" font-size="14" font-weight="700" fill="#6b7280">Windows 11 VM (optional)</text>
+  <text x="795" y="424" text-anchor="middle" font-size="12" fill="#6b7280">m5.xlarge   10.0.1.12</text>
+  <text x="795" y="441" text-anchor="middle" font-size="11" fill="#9ca3af">enable_win11_vm, own EIP</text>
+  <text x="795" y="457" text-anchor="middle" font-size="11" fill="#9ca3af">test client, SSM access</text>
+
+  <!-- LibreChat (optional) -->
+  <rect x="930" y="225" width="150" height="95" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="1005" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="#6b7280">LibreChat (opt.)</text>
+  <text x="1005" y="269" text-anchor="middle" font-size="12" fill="#6b7280">t3.medium   10.0.1.13</text>
+  <text x="1005" y="286" text-anchor="middle" font-size="11" fill="#9ca3af">enable_librechat</text>
+  <text x="1005" y="302" text-anchor="middle" font-size="11" fill="#9ca3af">own EIP, TLS :443</text>
+
+  <!-- Guardrails -->
+  <rect x="390" y="610" width="240" height="135" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="510" y="636" text-anchor="middle" font-size="15" font-weight="700" fill="#6d28d9">AI Guardrails</text>
+  <text x="510" y="656" text-anchor="middle" font-size="12" fill="#374151">g4dn.xlarge (GPU)   10.0.2.10</text>
+  <text x="510" y="674" text-anchor="middle" font-size="12" fill="#374151">:8080  /invocations, /ping</text>
+  <text x="510" y="696" text-anchor="middle" font-size="11" fill="#6b7280">LLM image from S3 or pre-built AMI</text>
+  <text x="510" y="712" text-anchor="middle" font-size="11" fill="#6b7280">ready in ~30 min after boot</text>
+
+  <!-- DLPoD -->
+  <rect x="680" y="610" width="260" height="135" rx="8" fill="#ffffff" stroke="#be185d" stroke-width="2.5"/>
+  <text x="810" y="636" text-anchor="middle" font-size="15" font-weight="700" fill="#be185d">DLP On-Demand (DLPoD)</text>
+  <text x="810" y="656" text-anchor="middle" font-size="12" fill="#374151">c5d.4xlarge   10.0.2.20</text>
+  <text x="810" y="674" text-anchor="middle" font-size="12" fill="#374151">TLS :443 — dlpod.aig.internal</text>
+  <text x="810" y="696" text-anchor="middle" font-size="11" fill="#6b7280">server cert signed by lab root CA</text>
+  <text x="810" y="712" text-anchor="middle" font-size="11" fill="#6b7280">bootstrap + license via user data</text>
+
+  <!-- Route 53 -->
+  <rect x="970" y="610" width="125" height="95" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="1032" y="633" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">Route 53</text>
+  <text x="1032" y="649" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">private zone</text>
+  <text x="1032" y="668" text-anchor="middle" font-size="10" fill="#6b7280">dlpod.aig.internal</text>
+  <text x="1032" y="682" text-anchor="middle" font-size="10" fill="#6b7280">→ 10.0.2.20</text>
+
+  <!-- Interface endpoints -->
+  <rect x="390" y="800" width="550" height="70" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="665" y="826" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">Interface VPC endpoints</text>
+  <text x="665" y="848" text-anchor="middle" font-size="12" fill="#374151">ssm · ssmmessages · ec2messages · logs      (HTTPS from VPC only)</text>
+
+  <!-- S3 gateway endpoint -->
+  <rect x="970" y="800" width="125" height="70" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="1032" y="829" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">S3 gateway</text>
+  <text x="1032" y="847" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">endpoint</text>
+
+  <!-- ===== AWS services column ===== -->
+  <g font-size="13">
+    <rect x="1170" y="190" width="330" height="100" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+    <text x="1335" y="216" text-anchor="middle" font-weight="700" fill="#b45309">Secrets Manager</text>
+    <text x="1335" y="236" text-anchor="middle" font-size="12" fill="#374151">AIG bootstrap (token, hosts, DLP cert)</text>
+    <text x="1335" y="254" text-anchor="middle" font-size="12" fill="#374151">lab root CA cert + key, SSH private key</text>
+    <text x="1335" y="272" text-anchor="middle" font-size="12" fill="#374151">LibreChat TLS (optional)</text>
+
+    <rect x="1170" y="320" width="330" height="80" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+    <text x="1335" y="346" text-anchor="middle" font-weight="700" fill="#b45309">SSM Parameter Store</text>
+    <text x="1335" y="366" text-anchor="middle" font-size="12" fill="#374151">/&lt;prefix&gt;/aig-ready  (written by bastion)</text>
+    <text x="1335" y="384" text-anchor="middle" font-size="12" fill="#374151">/&lt;prefix&gt;/guardrails-ready</text>
+
+    <rect x="1170" y="780" width="330" height="90" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+    <text x="1335" y="806" text-anchor="middle" font-weight="700" fill="#b45309">S3 bucket</text>
+    <text x="1335" y="826" text-anchor="middle" font-size="12" fill="#374151">aisecurity-llm.tgz (Guardrails image)</text>
+    <text x="1335" y="844" text-anchor="middle" font-size="12" fill="#374151">same region; optional with a pre-built AMI</text>
+
+    <rect x="1170" y="885" width="330" height="55" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+    <text x="1335" y="909" text-anchor="middle" font-weight="700" fill="#b45309">Systems Manager + CloudWatch Logs</text>
+    <text x="1335" y="927" text-anchor="middle" font-size="12" fill="#374151">Session Manager, Guardrails logs</text>
+  </g>
+
+  <!-- ===== Flows ===== -->
+  <g stroke="#1f2937" stroke-width="2.2" fill="none">
+    <!-- 1: internet <-> IGW <-> AIG -->
+    <line x1="332" y1="310" x2="388" y2="310" marker-start="url(#arr)" marker-end="url(#arr)"/>
+    <!-- 2: AIG -> Guardrails -->
+    <path d="M450 385 L450 608" marker-end="url(#arr)"/>
+    <!-- 3: AIG -> DLPoD -->
+    <path d="M580 385 L580 530 L810 530 L810 608" marker-end="url(#arr)"/>
+    <!-- 4: Bastion -> AIG -->
+    <line x1="698" y1="278" x2="622" y2="278" marker-end="url(#arr)"/>
+    <!-- 5: private -> NAT -> IGW -->
+    <path d="M1005 558 L1005 467" marker-end="url(#arr)"/>
+    <path d="M1080 422 L1098 422 L1098 166 L300 166 L300 238" marker-end="url(#arr)"/>
+  </g>
+  <g stroke="#6b7280" stroke-width="2" fill="none" stroke-dasharray="6 4">
+    <!-- 6: Guardrails -> S3 endpoint -> S3 -->
+    <path d="M590 746 L590 772 L1032 772 L1032 798" marker-end="url(#arrg)"/>
+    <line x1="1096" y1="835" x2="1168" y2="835" marker-end="url(#arrg)"/>
+    <!-- 7: endpoints -> SSM / logs -->
+    <path d="M665 872 L665 912 L1168 912" marker-end="url(#arrg)"/>
+  </g>
+
+  <!-- Number badges -->
+  <g font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">
+    <circle cx="360" cy="310" r="12" fill="#1f2937"/><text x="360" y="315">1</text>
+    <circle cx="450" cy="470" r="12" fill="#1f2937"/><text x="450" y="475">2</text>
+    <circle cx="700" cy="530" r="12" fill="#1f2937"/><text x="700" y="535">3</text>
+    <circle cx="660" cy="278" r="12" fill="#1f2937"/><text x="660" y="283">4</text>
+    <circle cx="1005" cy="512" r="12" fill="#1f2937"/><text x="1005" y="517">5</text>
+    <circle cx="820" cy="166" r="12" fill="#1f2937"/><text x="820" y="171">5</text>
+    <circle cx="800" cy="772" r="12" fill="#6b7280"/><text x="800" y="777">6</text>
+    <circle cx="1130" cy="912" r="12" fill="#6b7280"/><text x="1130" y="917">7</text>
+  </g>
+
+  <!-- ===== Legend ===== -->
+  <rect x="20" y="985" width="1512" height="195" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="38" y="1012" font-size="15" font-weight="700" fill="#111827">Traffic flows</text>
+  <g font-size="13" fill="#1f2937">
+    <text x="38" y="1038"><tspan font-weight="700">1</tspan>  AI clients → Internet Gateway → AIG Elastic IP :443; the AIG forwards to LLM providers and talks to the Netskope tenant over the same gateway.</text>
+    <text x="38" y="1060"><tspan font-weight="700">2</tspan>  AIG → Guardrails, http://10.0.2.10:8080/invocations (content inspection of prompts and responses). Only the AIG and bastion security groups may connect.</text>
+    <text x="38" y="1082"><tspan font-weight="700">3</tspan>  AIG → DLPoD, https://dlpod.aig.internal :443. Route 53 resolves the name; the AIG verifies the TLS SAN, so a bare IP would fail.</text>
+    <text x="38" y="1104"><tspan font-weight="700">4</tspan>  Bastion → AIG config API :8443: installs the signed certificate and sets the DLP and Guardrails hosts, then reports healthy:&lt;instance id&gt; to aig-ready.</text>
+    <text x="38" y="1126"><tspan font-weight="700">5</tspan>  Private subnet → NAT Gateway → Internet Gateway: first-boot packages, NVIDIA driver, Docker images, DLPoD licensing. No inbound from the internet.</text>
+    <text x="38" y="1148"><tspan font-weight="700">6</tspan>  Guardrails → S3 gateway endpoint → S3 bucket for the ~10 GB LLM image (off the NAT).    <tspan font-weight="700">7</tspan>  Interface endpoints carry SSM Session Manager and CloudWatch Logs traffic.</text>
+    <text x="38" y="1170" font-size="12" fill="#6b7280">Access is by SSM Session Manager (plus SSH from bastion_allowed_cidr_blocks). The bastion can be removed after setup (enable_bastion = false); the AIG keeps its certificate and host settings.</text>
+  </g>
+</svg>
